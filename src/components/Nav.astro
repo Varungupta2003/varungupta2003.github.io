@@ -14,6 +14,7 @@ const links = [
 >
   Skip to content
 </a>
+<div id="progress" class="fixed inset-x-0 top-0 z-50 h-0.5 origin-left scale-x-0 bg-blue" aria-hidden="true"></div>
 <header class="sticky top-4 z-40 flex justify-center px-4">
   <nav
     class="flex w-full max-w-2xl items-center justify-between gap-4 rounded-full border border-line bg-surface/80 px-5 py-2.5 backdrop-blur-md"
@@ -28,7 +29,7 @@ const links = [
           <li>
             <a
               href={link.href}
-              class="font-mono text-xs uppercase tracking-wide text-ink-muted transition-colors hover:text-blue"
+              class="nav-link font-mono text-xs uppercase tracking-wide text-ink-muted transition-colors hover:text-blue aria-[current=true]:text-blue"
             >
               {link.label}
             </a>
@@ -45,3 +46,28 @@ const links = [
     </a>
   </nav>
 </header>
+
+<script>
+  // scroll progress bar + current-section highlight
+  const bar = document.getElementById("progress");
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (bar && max > 0) bar.style.transform = `scaleX(${scrollY / max})`;
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".nav-link")];
+  const spy = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        links.forEach((l) => l.setAttribute("aria-current", String(l.hash === "#" + en.target.id)));
+      }),
+    { rootMargin: "-40% 0px -55% 0px" }
+  );
+  links.forEach((l) => {
+    const sec = document.querySelector(l.hash);
+    if (sec) spy.observe(sec);
+  });
+</script>

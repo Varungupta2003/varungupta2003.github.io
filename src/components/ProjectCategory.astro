@@ -1,46 +1,29 @@
 ---
 import ProjectCard from "./ProjectCard.astro";
-
-interface ProjectData {
-  title: string;
-  description: string;
-  tags: string[];
-  githubUrl: string;
-  demoUrl?: string;
-  icon: "shield-alert" | "headset" | "scale" | "trending-down" | "book-open" | "code";
-  accent: "blue" | "amber" | "teal" | "coral" | "violet";
-}
+import type { Project } from "../data/projects";
 
 interface Props {
-  index: string;
-  title: string;
-  description: string;
-  projects: ProjectData[];
+  dept: { id: string; index: string; title: string; description: string };
+  projects: Project[];
 }
 
-const { index, title, description, projects } = Astro.props;
+const { dept, projects } = Astro.props;
 ---
 
-<div class="mt-16 first:mt-10">
-  <div class="reveal flex items-baseline gap-3 border-b border-line pb-3">
-    <span class="font-mono text-xs text-ink-dim">{index}</span>
-    <h3 class="font-display text-lg font-semibold text-ink">{title}</h3>
-    <span class="font-mono text-xs text-ink-dim">— {description}</span>
+<div class="mt-16 first:mt-10" data-dept={dept.id}>
+  <div class="reveal flex flex-wrap items-baseline gap-x-3 border-b border-line pb-3">
+    <span class="font-mono text-xs text-ink-dim">Dept. {dept.index}</span>
+    <h3 class="font-display text-lg font-semibold text-ink">{dept.title}</h3>
+    <span class="font-mono text-xs text-ink-dim">— {dept.description}</span>
   </div>
 
-  <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    {
-      projects.map((project) => (
-        <ProjectCard
-          title={project.title}
-          description={project.description}
-          tags={project.tags}
-          githubUrl={project.githubUrl}
-          demoUrl={project.demoUrl}
-          icon={project.icon}
-          accent={project.accent}
-        />
-      ))
-    }
+  <div class="mt-6 space-y-6">
+    <slot />
   </div>
+
+  {projects.length > 0 && (
+    <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((p) => <ProjectCard {...p} />)}
+    </div>
+  )}
 </div>

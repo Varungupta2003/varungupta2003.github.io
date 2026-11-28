@@ -1,0 +1,41 @@
+---
+import { departments } from "../data/projects";
+---
+
+<div class="reveal mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects by department" data-filter-bar>
+  <button type="button" data-filter="all" aria-pressed="true" class="filter-chip">All</button>
+  {departments.map((d) => (
+    <button type="button" data-filter={d.id} aria-pressed="false" class="filter-chip">{d.title}</button>
+  ))}
+</div>
+
+<style>
+  .filter-chip {
+    border: 1px solid var(--color-line);
+    border-radius: 9999px;
+    padding: 0.4rem 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-ink-muted);
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+  }
+  .filter-chip:hover { color: var(--color-ink); }
+  .filter-chip[aria-pressed="true"] {
+    border-color: var(--color-blue);
+    background: var(--color-blue-soft);
+    color: var(--color-ink);
+  }
+</style>
+
+<script>
+  const bar = document.querySelector("[data-filter-bar]");
+  const sections = document.querySelectorAll<HTMLElement>("[data-dept]");
+  bar?.addEventListener("click", (ev) => {
+    const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>("[data-filter]");
+    if (!btn) return;
+    const f = btn.dataset.filter;
+    bar.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    sections.forEach((s) => (s.hidden = f !== "all" && s.dataset.dept !== f));
+    window.dispatchEvent(new Event("resize")); // makes ScrollTrigger re-measure reveal positions
+  });
+</script>

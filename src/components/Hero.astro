@@ -1,10 +1,14 @@
 ---
 import Icon from "./Icon.astro";
+import { projects } from "../data/projects";
+import { explorers } from "../data/explorers";
 
+// +1 = the headline fraud project, which has its own card
+const projectCount = projects.length + explorers.length + 1;
 const stats = [
-  { value: 90, suffix: "%+", label: "Fraud recall achieved" },
-  { value: 284807, suffix: "", label: "Transactions analysed" },
-  { value: 8, suffix: "", label: "Shipped AI projects" },
+  { value: 90, suffix: "%+", label: "Fraud recall (up from 76%)" },
+  { value: 35, suffix: "%", label: "Lower demand-forecast error vs baseline" },
+  { value: projectCount, suffix: "", label: "Public projects on GitHub" },
   { value: 50, suffix: "%", label: "Manual effort cut via RPA" },
 ];
 ---
@@ -29,7 +33,7 @@ const stats = [
         <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-75"></span>
         <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-teal"></span>
       </span>
-      Open to work · AI Engineer · London
+      Open to work · AI / ML / NLP Engineer · London
     </p>
 
     <p

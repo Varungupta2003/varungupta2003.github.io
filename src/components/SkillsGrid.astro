@@ -1,20 +1,29 @@
 ---
+// Every item is used in a public repo on this page (see each project's tags).
 const groups = [
-  { title: "Languages & Core", items: ["Python", "SQL"] },
+  { title: "Languages & Core", items: ["Python", "SQL", "C++", "PySpark"] },
   {
     title: "ML / DS",
-    items: ["scikit-learn", "TF-IDF", "SMOTE", "Threshold optimisation"],
+    items: ["scikit-learn", "LightGBM", "GARCH", "TF-IDF", "SMOTE", "Threshold optimisation", "SHAP"],
   },
   {
     title: "NLP & AI Systems",
     items: [
-      "Natural Language Processing",
-      "Agentic AI",
-      "Prompt Engineering",
-      "RAG",
+      "Natural Language Processing", "BERT / Transformers", "Agentic AI", "Prompt Engineering", "RAG", "FAISS",
     ],
   },
-  { title: "Infra & Tooling", items: ["Docker", "MLflow", "Streamlit", "Git/GitHub"] },
+  {
+    title: "Data & Backend",
+    items: ["PostgreSQL", "FastAPI", "Django", "Streamlit"],
+  },
+  {
+    title: "Infra & Tooling",
+    items: ["Docker", "GitHub Actions CI", "MLflow", "Git/GitHub", "pytest"],
+  },
+  {
+    title: "Risk & Statistics",
+    items: ["VaR / Expected Shortfall", "Backtesting", "Kupiec / Christoffersen", "McNemar test"],
+  },
 ];
 ---
 
@@ -23,12 +32,16 @@ const groups = [
     <h2 class="reveal font-mono text-xs font-semibold uppercase tracking-[0.25em] text-blue">
       // Technical Stack
     </h2>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <p class="reveal mt-3 max-w-2xl text-sm text-ink-muted" data-delay="0.05">
+      Grouped by what I use them for. Each one appears in a project above, not
+      just on a CV.
+    </p>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
         groups.map((group, i) => (
           <div
-            class="reveal rounded-2xl border border-line bg-surface p-5"
-            data-delay={i * 0.08}
+            class="reveal rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-blue"
+            data-delay={i * 0.06}
           >
             <h3 class="font-mono text-xs font-semibold uppercase tracking-wide text-ink-muted">
               {group.title}

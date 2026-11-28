@@ -1,0 +1,146 @@
+---
+import Icon from "./Icon.astro";
+import type { Explorer } from "../data/explorers";
+import { getRepoMeta, relativeTime, repoPathFromUrl } from "../lib/github";
+
+const { e } = Astro.props as { e: Explorer };
+
+// static class strings so Tailwind's scanner sees them
+const bar = { blue: "bg-blue", amber: "bg-amber", teal: "bg-teal", coral: "bg-coral", violet: "bg-violet" }[e.accent];
+const txt = { blue: "text-blue", amber: "text-amber", teal: "text-teal", coral: "text-coral", violet: "text-violet" }[e.accent];
+const meta = await getRepoMeta(repoPathFromUrl(e.githubUrl));
+---
+
+<article class="reveal rounded-2xl border border-line bg-surface p-6 sm:p-8" data-explorer>
+  <div class="flex flex-wrap items-start justify-between gap-4">
+    <div class="max-w-3xl">
+      <p class={`font-mono text-xs uppercase tracking-wide ${txt}`}>{e.eyebrow}</p>
+      <h3 class="mt-1 font-display text-xl font-semibold text-ink sm:text-2xl">{e.title}</h3>
+      <p class="mt-2 text-sm leading-relaxed text-ink-muted">{e.summary}</p>
+    </div>
+    <a
+      href={e.githubUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-blue hover:text-blue"
+    >
+      <Icon name="github" class="h-4 w-4" /> Code
+    </a>
+  </div>
+
+  <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Tech stack">
+    {e.tags.map((t) => (
+      <li class="rounded-full border border-line bg-surface-raised px-2.5 py-1 font-mono text-[11px] text-ink-muted">{t}</li>
+    ))}
+  </ul>
+  {meta && (
+    <p class="mt-3 flex items-center gap-1.5 font-mono text-[10px] text-ink-dim">
+      <span class="h-1.5 w-1.5 rounded-full bg-teal"></span>
+      Synced from GitHub · pushed {relativeTime(meta.updatedAt)}{meta.language && ` · ${meta.language}`}
+    </p>
+  )}
+
+  <div class="mt-6 rounded-xl border border-line bg-void/40 p-4 sm:p-5">
+    <div role="tablist" aria-label={`${e.title} metrics`} class="flex flex-wrap gap-2">
+      {e.tabs.map((t, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`${e.id}-tab-${t.key}`}
+          aria-controls={`${e.id}-panel-${t.key}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? 0 : -1}
+          class="rounded-full border border-line px-3 py-1.5 font-mono text-[11px] text-ink-muted transition-colors hover:text-ink aria-selected:border-blue aria-selected:bg-blue-soft aria-selected:text-ink"
+        >
+          {t.label}
+        </button>
+      ))}
+    </div>
+
+    {e.tabs.map((t, i) => {
+      const max = Math.max(...t.rows.map((r) => r.value), t.ref?.value ?? 0);
+      return (
+        <div role="tabpanel" id={`${e.id}-panel-${t.key}`} aria-labelledby={`${e.id}-tab-${t.key}`} hidden={i !== 0} class="mt-5">
+          <p class="font-mono text-[10px] uppercase tracking-wide text-ink-dim">{t.better}</p>
+          <div class="relative mt-3 space-y-3">
+            {t.ref && (
+              <div class="pointer-events-none absolute inset-y-0 left-[7.25rem] right-[7.75rem] hidden sm:block" aria-hidden="true">
+                <div class="absolute inset-y-0 border-l border-dashed border-ink-dim" style={`left:${(t.ref.value / max) * 100}%`}>
+                  <span class="absolute -top-5 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] text-ink-dim">{t.ref.label}</span>
+                </div>
+              </div>
+            )}
+            {t.rows.map((r) => (
+              <div class="flex items-center gap-3 font-mono text-xs">
+                <span class="w-[6.5rem] shrink-0 text-ink-muted">{r.label}</span>
+                <div class="h-2.5 flex-1 rounded-full bg-line">
+                  <div
+                    class={`h-2.5 rounded-full transition-[width] duration-700 ease-out ${r.hl ? bar : "bg-ink-dim"}`}
+                    style={`width:${(r.value / max) * 100}%`}
+                    data-w={(r.value / max) * 100}
+                  ></div>
+                </div>
+                <span class="w-28 shrink-0 text-right text-ink">{r.display ?? r.value}</span>
+              </div>
+            ))}
+          </div>
+          <p class="mt-5 text-sm leading-relaxed text-ink-muted">
+            <span class={txt}>What this shows — </span>{t.insight}
+          </p>
+        </div>
+      );
+    })}
+  </div>
+
+  <div class="mt-4 grid gap-3 md:grid-cols-2">
+    <details class="group rounded-xl border border-line bg-surface-raised p-4">
+      <summary class="cursor-pointer font-mono text-xs uppercase tracking-wide text-ink hover:text-blue">How it works</summary>
+      <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-muted">
+        {e.how.map((h) => <li>{h}</li>)}
+      </ul>
+    </details>
+    <details class="group rounded-xl border border-line bg-surface-raised p-4">
+      <summary class="cursor-pointer font-mono text-xs uppercase tracking-wide text-ink hover:text-coral">Limitations (honest read)</summary>
+      <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-muted">
+        {e.limits.map((l) => <li>{l}</li>)}
+      </ul>
+    </details>
+  </div>
+</article>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-explorer]").forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const fills = (p: HTMLElement) => [...p.querySelectorAll<HTMLElement>("[data-w]")];
+    const grow = (p: HTMLElement) => requestAnimationFrame(() => fills(p).forEach((b) => (b.style.width = b.dataset.w + "%")));
+
+    const select = (i: number) => {
+      tabs.forEach((t, j) => {
+        t.setAttribute("aria-selected", String(i === j));
+        t.tabIndex = i === j ? 0 : -1;
+      });
+      panels.forEach((p, j) => (p.hidden = i !== j));
+      fills(panels[i]).forEach((b) => (b.style.width = "0%"));
+      grow(panels[i]);
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(i));
+      t.addEventListener("keydown", (ev) => {
+        if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+        const next = (i + (ev.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+        select(next);
+        tabs[next].focus();
+      });
+    });
+
+    // animate the first panel in when scrolled into view (bars stay full if JS never runs)
+    fills(panels[0]).forEach((b) => (b.style.width = "0%"));
+    new IntersectionObserver((entries, io) => {
+      if (entries[0].isIntersecting) {
+        grow(panels[0]);
+        io.disconnect();
+      }
+    }, { threshold: 0.3 }).observe(root);
+  });
+</script>

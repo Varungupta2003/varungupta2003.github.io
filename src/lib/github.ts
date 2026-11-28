@@ -7,8 +7,13 @@ export interface RepoMeta {
 // Build-time fetch — baked into the static HTML at deploy, not per-visitor.
 export async function getRepoMeta(repoPath: string): Promise<RepoMeta | null> {
   try {
+    // the CI token lifts the 60 req/h anonymous limit; without it badges are just omitted
+    const token = process.env.GITHUB_TOKEN;
     const res = await fetch(`https://api.github.com/repos/${repoPath}`, {
-      headers: { Accept: "application/vnd.github+json" },
+      headers: {
+        Accept: "application/vnd.github+json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
     });
     if (!res.ok) return null;
     const data = await res.json();
