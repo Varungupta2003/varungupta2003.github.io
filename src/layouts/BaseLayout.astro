@@ -94,6 +94,14 @@ const {
         });
       }
 
+      addEventListener("pointermove", (e) => {
+        const card = (e.target as Element).closest?.<HTMLElement>(".spot");
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--x", `${e.clientX - r.left}px`);
+        card.style.setProperty("--y", `${e.clientY - r.top}px`);
+      }, { passive: true });
+
       // 3D hover tilt on project cards
       if (!reduceMotion) {
         document.querySelectorAll<HTMLElement>(".card-3d").forEach((card) => {

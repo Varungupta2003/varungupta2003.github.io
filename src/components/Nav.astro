@@ -37,13 +37,16 @@ const links = [
         ))
       }
     </ul>
-    <a
-      href="/cv/Varun-Gupta-CV.pdf"
-      download
-      class="rounded-full bg-blue px-3.5 py-1.5 font-mono text-xs font-medium text-void transition-transform hover:-translate-y-0.5"
-    >
-      CV
-    </a>
+    <div class="flex items-center gap-2">
+      <button type="button" data-palette-open aria-label="Search (Ctrl+K)"
+        class="rounded-full border border-line px-3 py-1.5 font-mono text-xs text-ink-muted transition-colors hover:border-blue hover:text-blue">
+        Search <kbd class="ml-1 hidden text-ink-dim md:inline">Ctrl K</kbd>
+      </button>
+      <a href="/cv/Varun-Gupta-CV.pdf" download
+        class="rounded-full bg-blue px-3.5 py-1.5 font-mono text-xs font-medium text-void transition-transform hover:-translate-y-0.5">
+        CV
+      </a>
+    </div>
   </nav>
 </header>
 

@@ -10,6 +10,8 @@ import FraudRiskDemo from "../components/FraudRiskDemo.astro";
 import SkillsGrid from "../components/SkillsGrid.astro";
 import Timeline from "../components/Timeline.astro";
 import Footer from "../components/Footer.astro";
+import Marquee from "../components/Marquee.astro";
+import CommandPalette from "../components/CommandPalette.astro";
 import { departments, projects } from "../data/projects";
 import { explorers } from "../data/explorers";
 
@@ -20,6 +22,7 @@ const total = projects.length + explorers.length + 1; // +1 headline fraud proje
   <Nav />
   <main id="main">
     <Hero />
+    <Marquee />
     <About />
 
     <section id="projects" class="border-b border-line">
@@ -63,4 +66,5 @@ const total = projects.length + explorers.length + 1; // +1 headline fraud proje
     <Timeline />
   </main>
   <Footer />
+  <CommandPalette />
 </BaseLayout>

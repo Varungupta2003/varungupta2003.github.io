@@ -25,6 +25,8 @@ const groups = [
     items: ["VaR / Expected Shortfall", "Backtesting", "Kupiec / Christoffersen", "McNemar test", "Stress testing"],
   },
 ];
+// column spans on the 6-column bento grid, in group order
+const spans = ["lg:col-span-2", "lg:col-span-4", "lg:col-span-4", "lg:col-span-2", "lg:col-span-3", "lg:col-span-3"];
 ---
 
 <section id="skills" class="border-b border-line">
@@ -36,11 +38,11 @@ const groups = [
       Grouped by what I use them for. Each one appears in a project above, not
       just on a CV.
     </p>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
       {
         groups.map((group, i) => (
           <div
-            class="reveal rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-blue"
+            class={`spot reveal rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-blue ${spans[i]}`}
             data-delay={i * 0.06}
           >
             <h3 class="font-mono text-xs font-semibold uppercase tracking-wide text-ink-muted">

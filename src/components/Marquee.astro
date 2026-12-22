@@ -1,0 +1,14 @@
+---
+const items = ["Python", "LangChain", "RAG", "FAISS", "LoRA", "BERT", "scikit-learn", "LightGBM", "PySpark",
+  "PostgreSQL", "FastAPI", "Streamlit", "Docker", "GitHub Actions", "SHAP", "GARCH"];
+---
+
+<div class="overflow-hidden border-b border-line py-5 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+  <div class="marquee">
+    {[0, 1].map((copy) => (
+      <ul class="flex shrink-0 gap-10 pr-10" aria-hidden={copy ? "true" : undefined} aria-label={copy ? undefined : "Tools used"}>
+        {items.map((t) => <li class="whitespace-nowrap font-mono text-sm text-ink-muted">{t}</li>)}
+      </ul>
+    ))}
+  </div>
+</div>
