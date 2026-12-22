@@ -23,12 +23,13 @@ const education = [
   },
 ];
 
-// from the GitHub profile README
+// titles and dates as printed on each certificate; MATLAB has no file to link
 const certifications = [
-  "Databricks Accredited Generative AI Fundamentals",
-  "AWS Introduction to Machine Learning",
-  "AWS Machine Learning Terminology and Process",
-  "MATLAB Machine Learning Onramp",
+  { title: "AWS Foundations: Getting Started with the AWS Cloud Essentials", issuer: "AWS · Aug 2026", file: "aws-cloud-essentials" },
+  { title: "Machine Learning Terminology and Process", issuer: "AWS · Jan 2026", file: "aws-ml-terminology" },
+  { title: "Introduction to Machine Learning: Art of the Possible", issuer: "AWS · Dec 2025", file: "aws-intro-ml" },
+  { title: "Databricks Accredited Generative AI Fundamentals", issuer: "Databricks · Dec 2025", file: "databricks-genai-fundamentals" },
+  { title: "MATLAB Machine Learning Onramp", issuer: "MathWorks" },
 ];
 ---
 
@@ -86,9 +87,23 @@ const certifications = [
     <div class="reveal mt-12">
       <h3 class="font-mono text-xs font-semibold uppercase tracking-wide text-ink-dim">Certifications</h3>
       <ul class="mt-4 grid gap-3 sm:grid-cols-2">
-        {certifications.map((c) => (
-          <li class="spot rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink transition-colors hover:border-blue">{c}</li>
-        ))}
+        {certifications.map((c) => {
+          const Tag = c.file ? "a" : "div";
+          return (
+            <li>
+              <Tag
+                {...(c.file ? { href: `/certs/${c.file}.pdf`, target: "_blank", rel: "noopener" } : {})}
+                class="spot flex h-full items-center justify-between gap-4 rounded-xl border border-line bg-surface px-4 py-3 transition-colors hover:border-blue"
+              >
+                <span>
+                  <span class="block text-sm text-ink">{c.title}</span>
+                  <span class="mt-0.5 block font-mono text-[11px] text-ink-muted">{c.issuer}</span>
+                </span>
+                {c.file && <span class="shrink-0 font-mono text-[11px] text-blue">View PDF ↗</span>}
+              </Tag>
+            </li>
+          );
+        })}
       </ul>
     </div>
   </div>
