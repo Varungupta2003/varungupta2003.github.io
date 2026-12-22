@@ -2,6 +2,7 @@
 import Icon from "./Icon.astro";
 import { projects } from "../data/projects";
 import { explorers } from "../data/explorers";
+import { socials } from "../data/socials";
 
 // +1 = the headline fraud project, which has its own card
 const projectCount = projects.length + explorers.length + 1;
@@ -36,32 +37,27 @@ const stats = [
       Open to work · AI / ML / NLP Engineer · London
     </p>
 
-    <p
-      class="reveal mt-8 font-mono text-sm uppercase tracking-[0.3em] text-ink-dim"
+    <h1
+      class="reveal mt-8 font-display text-5xl font-bold leading-[1.05] tracking-tight text-ink sm:text-7xl"
       data-delay="0.04"
     >
-      Varun Gupta /
-    </p>
+      Varun Gupta
+    </h1>
 
-    <h1
-      class="reveal mt-3 max-w-3xl font-display text-5xl font-bold leading-[1.05] tracking-tight text-ink sm:text-7xl"
+    <p
+      class="reveal mt-4 max-w-3xl font-display text-2xl font-semibold text-ink sm:text-4xl"
       data-delay="0.08"
     >
-      Engineering <span class="relative inline-block text-blue">
-        intelligence
-        <svg class="absolute -bottom-1 left-0 w-full" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 5 Q50 0 100 4 T200 3" fill="none" stroke="var(--color-blue)" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
-        </svg>
-      </span> you can{" "}
+      Engineering <span class="text-blue">intelligence</span> you can{" "}
       <span class="text-amber">explain</span>.
-    </h1>
+    </p>
 
     <p
       class="reveal mt-6 max-w-xl text-lg text-ink-muted sm:text-xl"
       data-delay="0.16"
     >
       I build AI systems that are practical, explainable, and grounded in
-      real engineering — not just model experiments.
+      real engineering, with a focus on agentic AI, NLP and risk modelling.
     </p>
 
     <div class="reveal mt-9 flex flex-wrap items-center gap-4" data-delay="0.22">
@@ -80,20 +76,25 @@ const stats = [
         Download CV
         <Icon name="download" class="h-4 w-4" />
       </a>
-      <a
-        href="#contact"
-        class="inline-flex items-center gap-2 px-2 py-3 text-sm font-medium text-ink-muted transition-colors hover:text-blue"
-      >
-        Contact
-      </a>
     </div>
+
+    <ul class="reveal mt-6 flex flex-wrap gap-2" data-delay="0.25" aria-label="Profiles and contact">
+      {socials.map((s) => (
+        <li>
+          <a href={s.href} target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3.5 py-2 text-xs text-ink-muted transition-colors hover:border-blue hover:text-blue">
+            <Icon name={s.icon} class="h-4 w-4" /> {s.label}
+          </a>
+        </li>
+      ))}
+    </ul>
 
     <div
       class="reveal mt-16 overflow-hidden rounded-2xl border border-line bg-surface/60 backdrop-blur"
       data-delay="0.28"
     >
       <p class="border-b border-line px-6 py-3 font-mono text-xs uppercase tracking-[0.25em] text-ink-dim">
-        // At a glance
+        At a glance
       </p>
       <dl class="grid grid-cols-2 divide-x divide-y divide-line sm:grid-cols-4 sm:divide-y-0">
         {

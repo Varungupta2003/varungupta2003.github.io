@@ -103,6 +103,6 @@ export const projects: Project[] = [
   {
     dept: "applied", title: "BUKTREE.COM", icon: "globe", accent: "teal",
     description: "Freelance full-stack web application built with Django — frontend UI, backend logic, database integration and production deployment, delivered end to end.",
-    tags: ["Django", "HTML", "Full-stack"], githubUrl: gh("BUKTREE.COM"),
+    tags: ["Django", "HTML", "Full-stack"], githubUrl: gh("BUKTREE.COM"), demoUrl: "https://buktree.com/",
   },
 ];

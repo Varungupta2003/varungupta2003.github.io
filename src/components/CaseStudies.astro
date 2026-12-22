@@ -1,0 +1,49 @@
+---
+import FraudProjectCard from "./FraudProjectCard.astro";
+import ResultsExplorer from "./ResultsExplorer.astro";
+import { explorers } from "../data/explorers";
+
+const tabs = [...explorers.map((e) => e.tab), "Fraud Detection"];
+---
+
+<div class="mt-8" data-cases>
+  <div role="tablist" aria-label="Case studies" class="reveal flex flex-wrap gap-2">
+    {tabs.map((label, i) => (
+      <button type="button" role="tab" id={`case-tab-${i}`} aria-controls={`case-${i}`}
+        aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-case-tab
+        class="rounded-xl border border-line bg-surface px-4 py-3 text-sm font-medium text-ink-muted transition-colors hover:text-ink aria-selected:border-blue aria-selected:bg-blue-soft aria-selected:text-ink">
+        {label}
+      </button>
+    ))}
+  </div>
+  {explorers.map((e, i) => (
+    <div role="tabpanel" id={`case-${i}`} aria-labelledby={`case-tab-${i}`} hidden={i !== 0} data-case-panel class="mt-4">
+      <ResultsExplorer e={e} />
+    </div>
+  ))}
+  <div role="tabpanel" id={`case-${explorers.length}`} aria-labelledby={`case-tab-${explorers.length}`} hidden data-case-panel class="mt-4">
+    <FraudProjectCard />
+  </div>
+</div>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>("[data-case-tab]")];
+  const panels = [...document.querySelectorAll<HTMLElement>("[data-case-panel]")];
+  const select = (i: number) => {
+    tabs.forEach((t, j) => {
+      t.setAttribute("aria-selected", String(i === j));
+      t.tabIndex = i === j ? 0 : -1;
+    });
+    panels.forEach((p, j) => (p.hidden = i !== j));
+    window.dispatchEvent(new Event("resize")); // ScrollTrigger re-measures the newly shown panel
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(i));
+    t.addEventListener("keydown", (ev) => {
+      if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+      const next = (i + (ev.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length;
+      select(next);
+      tabs[next].focus();
+    });
+  });
+</script>

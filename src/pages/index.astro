@@ -3,8 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Nav from "../components/Nav.astro";
 import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
-import FraudProjectCard from "../components/FraudProjectCard.astro";
-import ResultsExplorer from "../components/ResultsExplorer.astro";
+import CaseStudies from "../components/CaseStudies.astro";
 import ProjectCategory from "../components/ProjectCategory.astro";
 import ProjectFilter from "../components/ProjectFilter.astro";
 import FraudRiskDemo from "../components/FraudRiskDemo.astro";
@@ -26,26 +25,33 @@ const total = projects.length + explorers.length + 1; // +1 headline fraud proje
     <section id="projects" class="border-b border-line">
       <div class="mx-auto max-w-6xl px-6 py-24">
         <h2 class="reveal font-mono text-xs font-semibold uppercase tracking-[0.25em] text-blue">
-          // Selected Work
+          Featured Case Studies
         </h2>
         <p class="reveal mt-3 max-w-2xl font-display text-2xl font-semibold text-ink" data-delay="0.05">
-          {total} public projects across {departments.length} departments — three with
-          interactive results straight from the repos.
+          Real results, limitations included.
         </p>
         <p class="reveal mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted" data-delay="0.08">
-          Pick a department to filter. Every number on this page comes from a
-          project's own README or results files, and each card shows when its
-          repo was last pushed.
+          Pick a project, switch metrics, and open "How it works". Every number
+          comes from that repo's README or results files.
+        </p>
+        <CaseStudies />
+      </div>
+    </section>
+
+    <section id="more" class="border-b border-line">
+      <div class="mx-auto max-w-6xl px-6 py-24">
+        <h2 class="reveal font-mono text-xs font-semibold uppercase tracking-[0.25em] text-blue">
+          More Projects
+        </h2>
+        <p class="reveal mt-3 max-w-2xl font-display text-2xl font-semibold text-ink" data-delay="0.05">
+          {total} public projects in total. Filter the rest by area.
         </p>
 
         <ProjectFilter />
 
         {
           departments.map((d) => (
-            <ProjectCategory dept={d} projects={projects.filter((p) => p.dept === d.id)}>
-              {d.id === "fraud" && <FraudProjectCard />}
-              {explorers.filter((e) => e.dept === d.id).map((e) => <ResultsExplorer e={e} />)}
-            </ProjectCategory>
+            <ProjectCategory dept={d} projects={projects.filter((p) => p.dept === d.id)} />
           ))
         }
       </div>

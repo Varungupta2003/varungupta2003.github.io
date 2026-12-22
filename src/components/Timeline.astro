@@ -22,12 +22,20 @@ const education = [
     detail: "",
   },
 ];
+
+// from the GitHub profile README
+const certifications = [
+  "Databricks Accredited Generative AI Fundamentals",
+  "AWS Introduction to Machine Learning",
+  "AWS Machine Learning Terminology and Process",
+  "MATLAB Machine Learning Onramp",
+];
 ---
 
 <section id="experience" class="border-b border-line bg-surface/40">
   <div class="mx-auto max-w-5xl px-6 py-24">
     <h2 class="reveal font-mono text-xs font-semibold uppercase tracking-[0.25em] text-blue">
-      // Experience &amp; Education
+      Experience, Education &amp; Certifications
     </h2>
 
     <div class="mt-10 grid gap-10 md:grid-cols-2">
@@ -73,6 +81,15 @@ const education = [
           }
         </ol>
       </div>
+    </div>
+
+    <div class="reveal mt-12">
+      <h3 class="font-mono text-xs font-semibold uppercase tracking-wide text-ink-dim">Certifications</h3>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+        {certifications.map((c) => (
+          <li class="rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink transition-colors hover:border-blue">{c}</li>
+        ))}
+      </ul>
     </div>
   </div>
 </section>

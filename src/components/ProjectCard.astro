@@ -64,11 +64,10 @@ const repoMeta = await getRepoMeta(repoPathFromUrl(githubUrl));
 <article
   class={`card-3d group reveal flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-shadow duration-300 ${a.glow}`}
 >
-  <div class={`flex h-28 items-center justify-center ${a.bg}`}>
-    <Icon name={icon} class={`h-9 w-9 ${a.text}`} />
-  </div>
-
   <div class="flex flex-1 flex-col p-6">
+    <div class={`mb-4 flex h-10 w-10 items-center justify-center rounded-lg ${a.bg}`}>
+      <Icon name={icon} class={`h-5 w-5 ${a.text}`} />
+    </div>
     <h3 class="font-display text-lg font-semibold text-ink">{title}</h3>
     <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-muted">
       {description}

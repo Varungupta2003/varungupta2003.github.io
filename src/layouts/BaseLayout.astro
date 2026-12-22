@@ -8,7 +8,7 @@ interface Props {
 
 const {
   title = "Varun Gupta — AI Engineer",
-  description = "MSc AI graduate building explainable, engineering-grounded ML and agentic systems. Fraud detection, NLP, and RAG projects with real metrics.",
+  description = "MSc AI graduate building explainable, engineering-grounded ML and agentic systems. Agentic AI, RAG, NLP and risk-modelling projects with real metrics.",
 } = Astro.props;
 ---
 
@@ -20,6 +20,10 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://varungupta2003.github.io/" />
     <meta name="theme-color" content="#0a0c10" />
     <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   </head>

@@ -17,10 +17,6 @@ const { dept, projects } = Astro.props;
     <span class="font-mono text-xs text-ink-dim">— {dept.description}</span>
   </div>
 
-  <div class="mt-6 space-y-6">
-    <slot />
-  </div>
-
   {projects.length > 0 && (
     <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {projects.map((p) => <ProjectCard {...p} />)}

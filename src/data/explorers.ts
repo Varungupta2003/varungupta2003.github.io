@@ -8,14 +8,127 @@ export interface Tab {
   rows: Row[]; insight: string;
 }
 export interface Explorer {
-  id: string; dept: string; eyebrow: string; title: string; summary: string;
+  id: string; tab: string; demoUrl?: string; eyebrow: string; title: string; summary: string;
   githubUrl: string; accent: Accent; tags: string[];
   tabs: Tab[]; how: string[]; limits: string[];
 }
 
 export const explorers: Explorer[] = [
   {
-    id: "risk", dept: "fraud", accent: "amber",
+    id: "agent", tab: "Filings Agent", accent: "blue",
+    eyebrow: "Agentic RAG · financial-filings-agent",
+    title: "Financial Filings Analyst Agent",
+    summary:
+      "An agent that answers questions over six FY2025 bank annual reports (2,267 pages) with page-level citations, using search, calculator and SEC EDGAR tools. Exporting a report waits for human approval. Evaluated on 66 hand-checked questions.",
+    githubUrl: "https://github.com/Varungupta2003/financial-filings-agent",
+    tags: ["Python", "LangChain", "FAISS + BM25", "FastAPI", "Streamlit", "LoRA (PEFT)", "Docker"],
+    tabs: [
+      {
+        key: "hit5", label: "Retrieval hit@5", better: "higher is better",
+        rows: [
+          { label: "Hybrid RRF", value: 0.71, display: "0.71", hl: true },
+          { label: "Dense + instr", value: 0.55, display: "0.55" },
+          { label: "Dense only", value: 0.53, display: "0.53" },
+        ],
+        insight: "Bank reports repeat terms like 'CET1' on dozens of pages; adding BM25 exact-term matching to dense embeddings is what closed the gap.",
+      },
+      {
+        key: "hit10", label: "Retrieval hit@10", better: "higher is better",
+        rows: [
+          { label: "Hybrid RRF", value: 0.86, display: "0.86", hl: true },
+          { label: "Dense + instr", value: 0.7, display: "0.70" },
+          { label: "Dense only", value: 0.65, display: "0.65" },
+        ],
+        insight: "Hybrid retrieval finds a gold page in the top 10 for 86% of questions.",
+      },
+      {
+        key: "cite", label: "Cites a page", better: "share of answers with a valid citation",
+        rows: [
+          { label: "Qwen + LoRA", value: 0.97, display: "0.97", hl: true },
+          { label: "Qwen base", value: 0.05, display: "0.05" },
+        ],
+        insight: "LoRA fine-tuning taught the output contract: cited answers went from 5% to 97%.",
+      },
+      {
+        key: "num", label: "Numeric accuracy", better: "higher is better",
+        rows: [
+          { label: "Qwen base", value: 0.67, display: "0.67", hl: true },
+          { label: "Qwen + LoRA", value: 0.59, display: "0.59" },
+        ],
+        insight: "The same fine-tune lowered numeric accuracy: its training answers held single facts, while most evaluation questions need several figures.",
+      },
+    ],
+    how: [
+      "PDFs are cleaned and split into 220-word chunks that never cross a page, so each citation points to one page.",
+      "FAISS (cosine) and BM25 results are fused with reciprocal-rank fusion.",
+      "A LangChain agent calls document search, a safe calculator and SEC XBRL lookup, with human-in-the-loop approval for export.",
+      "Served by FastAPI with a Streamlit UI; 31 tests run with no model downloads or API keys.",
+    ],
+    limits: [
+      "Retrieval misses 29% of questions at k=5.",
+      "Tables are flattened to text, so a model can pair a number with the wrong year.",
+      "GPT-4o-mini comparison and faithfulness scores are still pending.",
+    ],
+  },
+  {
+    id: "stress", tab: "Bank Stress Test", accent: "coral",
+    eyebrow: "Risk modelling · uk-bank-stress-test",
+    title: "UK Bank Stress Test — 2025 Bank of England scenario",
+    summary:
+      "How would the CET1 capital ratios of Barclays, HSBC, Lloyds and NatWest change under the Bank of England's 2025 stress scenario? A simple, transparent model on public data — an illustration, not a forecast.",
+    githubUrl: "https://github.com/Varungupta2003/uk-bank-stress-test",
+    demoUrl: "https://uk-bank-stress-test.streamlit.app",
+    tags: ["Python", "Streamlit", "Scenario analysis", "Credit risk", "pytest"],
+    tabs: [
+      {
+        key: "fall", label: "CET1 fall", better: "percentage points, central case",
+        rows: [
+          { label: "Barclays", value: 1.56, display: "1.56 pts", hl: true },
+          { label: "Lloyds", value: 1.52, display: "1.52 pts", hl: true },
+          { label: "HSBC", value: 1.46, display: "1.46 pts", hl: true },
+          { label: "NatWest", value: 1.33, display: "1.33 pts", hl: true },
+        ],
+        insight: "Each ratio falls by 1.3 to 1.6 points and none drops below 12.4%. The gaps between banks are too small to rank them with confidence.",
+      },
+      {
+        key: "boe", label: "vs Bank of England", better: "CET1 fall in percentage points",
+        rows: [
+          { label: "Barclays", value: 1.56, display: "mine 1.56", hl: true },
+          { label: "↳ BoE", value: 4.7, display: "4.70" },
+          { label: "HSBC", value: 1.46, display: "mine 1.46", hl: true },
+          { label: "↳ BoE", value: 4.1, display: "4.10" },
+          { label: "Lloyds", value: 1.52, display: "mine 1.52", hl: true },
+          { label: "↳ BoE", value: 4.0, display: "4.00" },
+          { label: "NatWest", value: 1.33, display: "mine 1.33", hl: true },
+          { label: "↳ BoE", value: 2.5, display: "2.50" },
+        ],
+        insight: "My model understates the fall: it spreads losses over time and leaves out trading and misconduct losses. Assumptions were fixed before opening the Bank's results.",
+      },
+      {
+        key: "high", label: "All-high assumptions", better: "CET1 fall in percentage points",
+        rows: [
+          { label: "Lloyds", value: 5.59, display: "5.59 pts", hl: true },
+          { label: "NatWest", value: 5.13, display: "5.13 pts" },
+          { label: "Barclays", value: 4.43, display: "4.43 pts" },
+          { label: "HSBC", value: 3.24, display: "3.24 pts" },
+        ],
+        insight: "The range is wide, and which bank looks weakest changes with the assumptions.",
+      },
+    ],
+    how: [
+      "Loss rate = normal rate + sensitivity × rise in unemployment + sensitivity × fall in house prices (mortgages only).",
+      "Capital rolls forward five years: reduced profit, minus credit losses, tax, coupons and dividends.",
+      "CET1 ratio = capital ÷ risk-weighted assets, with RWA raised 15% in the central case.",
+      "Every bank figure is logged with its document, page and date.",
+    ],
+    limits: [
+      "No trading losses, misconduct costs or management actions.",
+      "Loss sensitivities rest mainly on one crisis, and some are judgement calls.",
+      "The scenario was designed for end-2024 balance sheets and is applied to end-2025.",
+    ],
+  },
+  {
+    id: "risk", tab: "Market Risk", accent: "amber",
     eyebrow: "Interactive results · market-risk-engine",
     title: "Market Risk Engine — 1-day 99% VaR & Expected Shortfall",
     summary:
@@ -82,7 +195,7 @@ export const explorers: Explorer[] = [
     ],
   },
   {
-    id: "retail", dept: "mlsys", accent: "teal",
+    id: "retail", tab: "Demand Forecast", accent: "teal",
     eyebrow: "Interactive results · retail-demand-forecast",
     title: "Retail Demand Forecast — Postgres to API to dashboard",
     summary:
@@ -139,7 +252,7 @@ export const explorers: Explorer[] = [
     ],
   },
   {
-    id: "review", dept: "nlp", accent: "violet",
+    id: "review", tab: "Fake Reviews", accent: "violet",
     eyebrow: "Interactive results · fake-review-detection",
     title: "Fake Review Detection — Stylometry vs BERT vs Hybrid",
     summary:
